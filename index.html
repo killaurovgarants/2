@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐊𝐢𝐥𝐥𝐚𝐮𝐫𝐨𝐯 𝐆𝐚𝐫𝐚𝐧𝐭𝐬 | NFT Гаранты & Аренда</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #3b82f6;
+            --dark-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --white: #ffffff;
+            --gray: #d1d5db;
+            --dark-bg: #111827;
+            --card-bg: #1f2937;
+            --accent: #8b5cf6;
+            --telegram: #0088cc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background-color: #000000;
+            background-image: url('image.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+        
+        /* 🔥 НОВОЕ: Кастомный курсор */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+        
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+        
+        /* 🔥 НОВОЕ: Глобус с точками клиентов */
+        .globe-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+        
+        .globe {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateGlobe 20s infinite linear;
+        }
+        
+        .client-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform-style: preserve-3d;
+        }
+        
+        @keyframes rotateGlobe {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        
+        /* 🔥 НОВОЕ: Анимированный градиентный текст */
+        .gradient-text {
+            background: linear-gradient(45deg, var(--accent), #3b82f6, #10b981, #f59e0b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 🔥 НОВОЕ: 3D карточки */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateY(-10px);
+        }
+        
+        /* 🔥 НОВОЕ: Неоновая подсветка */
+        .neon-glow {
+            box-shadow: 
+                0 0 5px var(--accent),
+                0 0 10px var(--accent),
+                0 0 15px var(--accent),
+                0 0 20px var(--accent);
+            animation: neonPulse 2s infinite alternate;
+        }
+        
+        @keyframes neonPulse {
+            from { box-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent); }
+            to { box-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+        }
+        
+        /* 🔥 НОВОЕ: Парящие частицы */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* 🔥 НОВОЕ: Анимированный фон */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: -2;
+        }
+        
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* 🔥 НОВОЕ: Ховер эффекты для кнопок */
+        .magic-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .magic-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .magic-button:hover::before {
+            left: 100%;
+        }
+        
+        .magic-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* 🔥 НОВОЕ: Стек технологий */
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .tech-item {
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tech-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .tech-item:hover::before {
+            left: 100%;
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        
+        /* 🔥 НОВОЕ: Timeline сделок */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            width: 50%;
+            padding: 1.5rem;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -40px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -40px;
+        }
+        
+        /* 🔥 НОВОЕ: Анимированный progress bar */
+        .skill-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary-blue));
+            border-radius: 10px;
+            position: relative;
+            animation: progressFill 2s ease-in-out;
+        }
+        
+        @keyframes progressFill {
+            from { width: 0%; }
+        }
+        
+        /* 🔥 НОВОЕ: Плавающие элементы */
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Остальные стили... */
+        header {
+            background: rgba(17, 24, 39, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--white);
+        }
+        
+        .hero {
+            background-image: url('Безымянный.png');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 150px 2rem 100px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: #000000;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .telegram-button {
+            display: inline-block;
+            background: var(--telegram);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover, .telegram-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        section {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(31, 41, 55, 0.8);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--white);
+            font-size: 3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+            transition: left 0.6s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: var(--accent);
+        }
+        
+        .service-icon {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Остальные стили остаются... */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔥 НОВОЕ: Кастомный курсор -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- 🔥 НОВОЕ: Анимированный фон -->
+    <div class="animated-bg"></div>
+    
+    <!-- 🔥 НОВОЕ: Парящие частицы -->
+    <div id="particles-js"></div>
+
+    <!-- Шапка -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo gradient-text">Killaurov Garants</div>
+            <ul class="nav-menu">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#nft">NFT</a></li>
+                <li><a href="#clients">Клиенты</a></li>
+                <li><a href="#tech">Технологии</a></li>
+                <li><a href="#timeline">История</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="gradient-text float-element">𝐊𝐢𝐥𝐥𝐚𝐮𝐫𝐨𝐯 𝐆𝐚𝐫𝐚𝐧𝐭𝐬</h1>
+            <p>Мы - лидеры в сфере NFT гарантий и аренды. Безопасные сделки, премиум сервис, инновационные решения.</p>
+            
+            <!-- 🔥 НОВОЕ: Стек технологий в hero -->
+            <div class="tech-stack">
+                <div class="tech-item">🔒 Blockchain</div>
+                <div class="tech-item">⚡ Smart Contracts</div>
+                <div class="tech-item">💎 NFT</div>
+                <div class="tech-item">🚀 Web3</div>
+                <div class="tech-item">🛡️ Security</div>
+            </div>
+            
+            <div class="button-group">
+                <a href="#contact" class="cta-button magic-button">Начать сотрудничество</a>
+                <a href="https://t.me/k1llaurov" class="telegram-button magic-button" target="_blank">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <h2 class="section-title gradient-text">Наши Услуги</h2>
+        <div class="services-grid">
+            <div class="service-card card-3d">
+                <div class="service-icon">💼</div>
+                <h3>Гарант Сделок - 2%</h3>
+                <p>Профессиональное сопровождение любых сделок. Безопасность и надежность.</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 95%"></div>
+                </div>
+                <p>Надежность: 95%</p>
+            </div>
+            
+            <div class="service-card card-3d">
+                <div class="service-icon">📱</div>
+                <h3>Аренда +888 номеров</h3>
+                <p>Премиум номера через Fragment. Анонимность и эксклюзивность.</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+                <p>Доступность: 90%</p>
+            </div>
+            
+            <div class="service-card card-3d">
+                <div class="service-icon">🎁</div>
+                <h3>NFT Подарки</h3>
+                <p>Аренда и продажа уникальных NFT. Plush Pepe, Astral Shard и другие.</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 88%"></div>
+                </div>
+                <p>Популярность: 88%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔥 НОВОЕ: Секция клиентов с глобусом -->
+    <section id="clients">
+        <h2 class="section-title gradient-text">Наши Клиенты</h2>
+        <div class="globe-container">
+            <div class="globe">
+                <!-- Точки клиентов будут добавлены через JS -->
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <h3>Более 500+ довольных клиентов по всему миру</h3>
+            <p>От Токио до Нью-Йорка, от Дубая до Лондона</p>
+        </div>
+    </section>
+
+    <!-- 🔥 НОВОЕ: Секция технологий -->
+    <section id="tech">
+        <h2 class="section-title gradient-text">Технологии</h2>
+        <div class="services-grid">
+            <div class="service-card neon-glow">
+                <div class="service-icon">🔐</div>
+                <h3>Безопасность</h3>
+                <p>Многоуровневая защита сделок и данных</p>
+            </div>
+            
+            <div class="service-card neon-glow">
+                <div class="service-icon">⚡</div>
+                <h3>Скорость</h3>
+                <p>Сделки за 15 минут вместо часов ожидания</p>
+            </div>
+            
+            <div class="service-card neon-glow">
+                <div class="service-icon">🌐</div>
+                <h3>Доступность</h3>
+                <p>Работаем 24/7 по всему миру</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🔥 НОВОЕ: Timeline успеха -->
+    <section id="timeline">
+        <h2 class="section-title gradient-text">Наш Путь</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>🚀 Старт</h3>
+                    <p>Основание компании. Первые 10 успешных сделок.</p>
+                    <span>2023</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>💎 Рост</h3>
+                    <p>100+ довольных клиентов. Расширение услуг.</p>
+                    <span>2024</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>🏆 Успех</h3>
+                    <p>500+ сделок. Лидеры в NFT гарантиях.</p>
+                    <span>Настоящее время</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Остальные секции (NFT, FAQ, Контакты) -->
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // 🔥 Кастомный курсор
+        const cursor = document.querySelector('.custom-cursor');
+        const follower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(0.5)';
+            follower.style.transform = 'scale(1.5)';
+        });
+        
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+            follower.style.transform = 'scale(1)';
+        });
+        
+        // 🔥 Частицы
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#8b5cf6" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#8b5cf6",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+        
+        // 🔥 Глобус с клиентами
+        function createClientDots() {
+            const globe = document.querySelector('.globe');
+            const dotsCount = 50;
+            
+            for (let i = 0; i < dotsCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'client-dot';
+                
+                // Случайные координаты на сфере
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+                const radius = 120;
+                
+                const x = radius * Math.sin(phi) * Math.cos(theta);
+                const y = radius * Math.sin(phi) * Math.sin(theta);
+                const z = radius * Math.cos(phi);
+                
+                dot.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+                globe.appendChild(dot);
+            }
+        }
+        
+        createClientDots();
+        
+        // 🔥 Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.service-card, .tech-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // 🔥 Конфетти при клике на кнопки
+        function shootConfetti() {
+            const count = 200;
+            const defaults = {
+                origin: { y: 0.7 }
+            };
+            
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio),
+                    origin: { y: 0.7 }
+                }));
+            }
+            
+            fire(0.25, {
+                spread: 26,
+                startVelocity: 55,
+            });
+            
+            fire(0.2, {
+                spread: 60,
+            });
+            
+            fire(0.35, {
+                spread: 100,
+                decay: 0.91,
+                scalar: 0.8
+            });
+            
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 25,
+                decay: 0.92,
+                scalar: 1.2
+            });
+            
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 45,
+            });
+        }
+        
+        // Добавляем конфетти на главные кнопки
+        document.querySelectorAll('.magic-button').forEach(button => {
+            button.addEventListener('click', () => {
+                setTimeout(shootConfetti, 300);
+            });
+        });
+    </script>
+    
+    <!-- Подключаем библиотеку конфетти -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</body>
+</html>
